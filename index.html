@@ -15,13 +15,19 @@ a{color:var(--g)}
 :focus-visible{outline:3px solid var(--o);outline-offset:3px}
 .mq{margin:0;max-width:none;padding:5px 16px;background:var(--ink);color:#fff;font-size:13px;text-align:center}
 .in{max-width:1160px;margin:auto;padding-inline:20px}
-header{border-bottom:1px solid var(--line)}
-.logo{display:block;width:264px;margin:20px auto 14px}
-nav{display:grid;grid-template-columns:repeat(6,1fr);max-width:1000px;margin:auto}
-nav a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px 12px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;border-bottom:3px solid transparent}
-nav svg{width:26px;height:26px;fill:none;stroke:var(--g);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-nav a:hover{color:var(--g);background:var(--g2)}
-nav a[aria-current]{color:var(--g);border-color:var(--o)}
+header{background:#fff}
+.logo{display:block;width:264px;margin:20px auto 18px}
+nav{background:#113a21}
+nav ul{display:flex;justify-content:center;gap:4px;max-width:1160px;margin:auto;padding:8px 20px;list-style:none}
+nav a{display:flex;align-items:center;gap:9px;height:52px;padding:0 16px;border-radius:26px;color:#fff;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap}
+nav svg{flex:none;width:22px;height:22px;fill:none;stroke:#f6b267;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:#1f5535}
+nav a[aria-current]{background:#fff;color:var(--g)}
+nav a[aria-current] svg{stroke:var(--g)}
+nav a[href="#don"]{margin-left:8px;padding:0 24px;background:var(--o);color:#201200}
+nav a[href="#don"] svg{stroke:#201200}
+nav a[href="#don"]:hover{background:#f59a35}
+nav a[href="#don"][aria-current]{box-shadow:inset 0 0 0 3px #fff}
 h1,h2,h3{font-family:var(--h);line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,4.6vw,52px);font-weight:700}
 h2{font-size:clamp(26px,3vw,34px);font-weight:700}
@@ -78,23 +84,30 @@ footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-betwe
 footer a{color:#fff;font-weight:600}
 footer b{font:600 20px var(--h);color:#fff}
 @media(max-width:800px){
-.logo{width:240px;margin:16px auto 10px}
-nav{grid-template-columns:repeat(3,1fr);padding:0 6px}nav a{font-size:14px;padding:9px 2px 8px;min-height:76px}
+.logo{width:224px;margin:14px auto}
+nav ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+nav a,nav a[href="#don"]{flex-direction:column;justify-content:flex-start;gap:7px;height:92px;margin:0;padding:13px 4px 0;border-radius:14px;font-size:14px;text-align:center;white-space:normal}
+nav a{background:#1c4d30}
+nav svg{width:26px;height:26px}
 .top{grid-template-columns:1fr}.top>img,.top>a{order:-1}.top img{height:300px;min-height:0}.top>div{padding:30px 20px 36px}.top p{font-size:18px}
 .sec{padding-block:44px}.don .in{grid-template-columns:1fr;padding-block:44px}.don img{display:none}
 .pics{grid-template-columns:1fr 1fr;gap:28px 18px}.list,.cols{grid-template-columns:1fr}.cols>div{padding:24px}}
+@media(max-width:370px){nav a,nav a[href="#don"]{font-size:12px}}
+@media(min-width:801px) and (max-width:1080px){nav a{padding:0 9px;font-size:14px;gap:6px}nav a[href="#don"]{padding:0 16px}nav ul{padding-inline:10px;gap:0}}
 @media(max-width:520px){.pics{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
 </style></head><body>
 <p class="mq">Maquette de travail, aucun paiement réel</p>
 <header><a class="logo" href="#accueil" aria-label="USDW, retour à l'accueil"><img data-i="logo" alt="Logo de l'USDW"></a>
 <nav aria-label="Menu principal">
-<a href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>Développement et projets</a>
-<a href="#culturel"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6c0 5 4 6 4 9v5h6v-5c0-3 4-4 4-9M8 8.500l2.500 6M16 8.500l-2.500 6"/></svg>Culturel</a>
-<a href="#don"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20z"/></svg>Don</a>
-<a href="#sport"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8.200l3.600 2.600-1.400 4.200H9.800l-1.400-4.200zM12 8.200V3.500M15.600 10.800l4.500-1.400M14.200 15l2.700 3.900M9.800 15l-2.700 3.900M8.400 10.800L3.900 9.400"/></svg>Sport</a>
-<a href="#histoire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.600-5-2-8-2v13c3 0 6 .4 8 2 2-1.600 5-2 8-2V5c-3 0-6 .4-8 2zM12 7v13"/></svg>Histoire</a>
-<a href="#vie"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M15.500 5.600a3.200 3.200 0 0 1 0 5.800M17.500 14.500c2.200.6 3.500 2.400 3.500 5"/></svg>La vie associative</a>
+<ul>
+<li><a href="#histoire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.600-5-2-8-2v13c3 0 6 .4 8 2 2-1.600 5-2 8-2V5c-3 0-6 .4-8 2zM12 7v13"/></svg>Histoire</a></li>
+<li><a href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>Développement et projets</a></li>
+<li><a href="#culturel"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6c0 5 4 6 4 9v5h6v-5c0-3 4-4 4-9M8 8.500l2.500 6M16 8.500l-2.500 6"/></svg>Culturel</a></li>
+<li><a href="#sport"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8.200l3.600 2.600-1.400 4.200H9.800l-1.400-4.200zM12 8.200V3.500M15.600 10.800l4.500-1.400M14.200 15l2.700 3.900M9.800 15l-2.700 3.900M8.400 10.800L3.900 9.400"/></svg>Sport</a></li>
+<li><a href="#vie"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M15.500 5.600a3.200 3.200 0 0 1 0 5.800M17.500 14.500c2.200.6 3.500 2.400 3.500 5"/></svg>La vie associative</a></li>
+<li><a href="#don"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20z"/></svg>Don</a></li>
+</ul>
 </nav></header>
 <main>
 <section id="p-accueil"><div class="top"><div><h1>Ensemble pour Woudourou</h1>
