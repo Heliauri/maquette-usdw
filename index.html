@@ -204,7 +204,7 @@ const show=()=>{const h=location.hash.slice(1);if(h==='contact')return;const f=P
  if(f)fiche(f);photos();
  for(const x of [...pages,'photo'])$('p-'+x).hidden=x!==p&&!(x==='don'&&p==='accueil');
  $('tt').innerHTML=p==='projets'?'<iframe src="https://www.tiktok.com/player/v1/7663320779341204756?description=1&rel=0" title="Vidéo TikTok" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'';
- $('vid').innerHTML=p==='culturel'?'<iframe src="https://www.youtube-nocookie.com/embed/ydxVU4OJfns?rel=0" title="Hymne des Sept Serments des Peuls, Amani TV" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'';
+ $('vid').innerHTML=p==='culturel'?'<iframe src="https://www.youtube-nocookie.com/embed/ydxVU4OJfns?rel=0&hl=fr&cc_load_policy=1&cc_lang_pref=fr" title="Hymne des Sept Serments des Peuls, Amani TV" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'';
  $('p-vues').hidden=p!=='accueil';
  const on=f?(h==='foot'?'sport':'projets'):p;
  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
