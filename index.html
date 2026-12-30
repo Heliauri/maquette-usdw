@@ -65,6 +65,7 @@ button{width:100%}
 .list p{margin-top:4px;color:var(--mut)}
 .vid{max-width:800px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--g)}
 .vid iframe{display:block;width:100%;height:100%;border:0}
+.vid.tt{max-width:325px;aspect-ratio:9/16}
 .src{margin:12px 0 28px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cols>div{padding:32px;border-radius:18px;background:var(--g2)}
@@ -107,7 +108,8 @@ nav{grid-template-columns:repeat(3,1fr);padding:0 6px}nav a{font-size:14px;paddi
 <section id="p-projets" hidden><div class="top"><div><h1>Développement et projets</h1><p>Chaque projet est construit avec les habitants de Woudourou.</p></div><img data-i="riz" alt="Rizière de Woudourou" style="object-position:50% 85%"></div>
 <div class="sec"><div class="in"><h2>Projets achevés</h2><p class="lead">Touchez une photo pour en savoir plus.</p><div class="pics" id="faits"></div></div></div>
 <div class="sec"><div class="in"><h2>Projets en cours</h2><div class="list">
-<div><h3>Reboisement</h3><p>Planter des arbres et protéger les champs.</p></div><div><h3>Eau potable</h3><p>Améliorer l'accès à l'eau dans le village.</p></div><div><h3>Éducation</h3><p>Fournitures scolaires, bibliothèque et bourses.</p></div><div><h3>Agriculture</h3><p>Aménager des jardins maraîchers collectifs.</p></div></div></div></div></section>
+<div><h3>Reboisement</h3><p>Planter des arbres et protéger les champs.</p></div><div><h3>Eau potable</h3><p>Améliorer l'accès à l'eau dans le village.</p></div><div><h3>Éducation</h3><p>Fournitures scolaires, bibliothèque et bourses.</p></div><div><h3>Agriculture</h3><p>Aménager des jardins maraîchers collectifs.</p></div></div></div></div>
+<div class="sec"><div class="in"><h2>En vidéo</h2><div class="vid tt" id="tt"></div><p class="src"><a href="https://www.tiktok.com/@/video/7663320779341204756" target="_blank" rel="noopener">Voir la vidéo sur TikTok</a></p></div></div></section>
 
 <section id="p-culturel" hidden><div class="top"><div><h1>Culturel</h1><p>Woudourou est un village peul. Ses fêtes, ses rites et ses contes du soir forgent son identité, et l'USDW s'engage à les préserver.</p></div><img data-i="village" alt="Vue sur les toits de Woudourou" style="object-position:50% 90%"></div>
 <div class="sec"><div class="in"><h2>Nos traditions</h2><div class="list">
@@ -201,6 +203,7 @@ const pages=['accueil','projets','culturel','don','sport','histoire','vie'];
 const show=()=>{const h=location.hash.slice(1);if(h==='contact')return;const f=P.find(x=>x[0]===h),p=f?'photo':pages.includes(h)?h:'accueil';
  if(f)fiche(f);photos();
  for(const x of [...pages,'photo'])$('p-'+x).hidden=x!==p&&!(x==='don'&&p==='accueil');
+ $('tt').innerHTML=p==='projets'?'<iframe src="https://www.tiktok.com/player/v1/7663320779341204756?description=1&rel=0" title="Vidéo TikTok" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'';
  $('vid').innerHTML=p==='culturel'?'<iframe src="https://www.youtube-nocookie.com/embed/ydxVU4OJfns?rel=0" title="Hymne des Sept Serments des Peuls, Amani TV" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'';
  $('p-vues').hidden=p!=='accueil';
  const on=f?(h==='foot'?'sport':'projets'):p;
