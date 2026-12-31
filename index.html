@@ -66,6 +66,8 @@ button{width:100%}
 .vid{max-width:800px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--g)}
 .vid iframe{display:block;width:100%;height:100%;border:0}
 .vid.tt{background:#000;max-width:325px;aspect-ratio:9/16}
+.vid video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.duo{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.duo .vid{flex:1 1 300px}
 .src{margin:12px 0 28px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cols>div{padding:32px;border-radius:18px;background:var(--g2)}
@@ -117,6 +119,7 @@ nav{grid-template-columns:repeat(3,1fr);padding:0 6px}nav a{font-size:14px;paddi
 <div><h3>Le Pulaagu</h3><p>Ce code d'honneur peul se retrouve dans la vie quotidienne, l'artisanat et l'architecture.</p></div>
 <div><h3>Vie spirituelle</h3><p>La mosquée est le cœur de la vie du village.</p></div>
 <div><h3>Langue</h3><p>On parle pulaar.</p></div></div></div></div>
+<div class="sec"><div class="in"><h2>La culture en vidéo</h2><div class="duo"><div class="vid"><video controls playsinline preload="none" poster="video/culture-1.jpg" src="video/culture-1.mp4" aria-label="Vidéo d'un rassemblement en plein air"></video></div><div class="vid tt"><video controls playsinline preload="none" poster="video/culture-2.jpg" src="video/culture-2.mp4" aria-label="Vidéo de deux femmes assises dans une maison"></video></div></div></div></div>
 <div class="sec"><div class="in"><h2>Les sept serments du Pulaagu</h2><div class="vid" id="vid"></div><p class="src">Vidéo : <a href="https://www.youtube.com/watch?v=ydxVU4OJfns" target="_blank" rel="noopener">Hymne des Sept Serments des Peuls, Amani TV (YouTube)</a></p><div class="list">
 <div><h3>1. Ne jamais voler</h3><p>Gagner ses biens avec honneur.</p></div>
 <div><h3>2. Ne jamais mentir</h3><p>Ni pour obtenir un avantage, ni pour nuire à quelqu'un.</p></div>
@@ -206,7 +209,7 @@ $('faits').innerHTML=P.slice(0,7).map(card).join('');$('encours').innerHTML=P.sl
 const fiche=([k,t,,n,x])=>{const s=k==='foot';$('fiche').innerHTML=`<a class="back" href="#${s?'sport':'projets'}">← Retour ${s?'au sport':'aux projets'}</a><h1>${t}</h1><img class="main" data-i="${k}" alt="${t}"><p>${x}</p><h2>${n>1?'Autres photos':'Autre photo'}</h2><div class="pics">${Array.from({length:n},(_,i)=>`<img data-i="${k}-${i+1}" alt="${t}, photo ${i+2}">`).join('')}</div><p style="margin-top:36px"><a class="btn" href="#don">Faire un don</a></p>`};
 const pages=['accueil','projets','culturel','don','sport','histoire','vie'];
 const show=()=>{const h=location.hash.slice(1);if(h==='contact')return;const f=P.find(x=>x[0]===h),p=f?'photo':pages.includes(h)?h:'accueil';
- if(f)fiche(f);photos();
+ if(f)fiche(f);photos();for(const v of document.querySelectorAll('video'))v.pause();
  for(const x of [...pages,'photo'])$('p-'+x).hidden=x!==p&&!(x==='don'&&p==='accueil');
  $('tt').innerHTML=p==='projets'?'<iframe src="https://www.tiktok.com/player/v1/7663320779341204756?description=1&rel=0" title="Vidéo TikTok" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'';
  $('vid').innerHTML=p==='culturel'?'<iframe src="https://www.youtube-nocookie.com/embed/ydxVU4OJfns?rel=0&hl=fr&cc_load_policy=1&cc_lang_pref=fr" title="Hymne des Sept Serments des Peuls, Amani TV" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'';
